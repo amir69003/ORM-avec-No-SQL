@@ -1,0 +1,54 @@
+from microblog.modeles import User, Categorie, Billet
+
+# Contantes servant de bouche-trou en attendant l'implémentation des fonction de requêtes
+
+USER_B = User()
+USER_B.email = "rien_u@rien.org"
+USER_B.pseudo = "rien_u"
+
+CATEGORIE_B = Categorie()
+CATEGORIE_B.billets = []
+CATEGORIE_B.nom = "rien_c"
+
+BILLET_B = Billet()
+BILLET_B.titre = "rien_b"
+BILLET_B.contenu = "rien_b_c"
+BILLET_B.user = USER_B
+BILLET_B.categorie = CATEGORIE_B
+
+CATEGORIE_B.billets.append(BILLET_B)
+
+
+def get_user_by_email(email):
+    # TODO: changer pour requêter la base de données
+    return USER_B
+
+
+def create_user(email, pseudo):
+    # TODO: faire l'insersion
+    return USER_B  # remplacer par l'utilisateur créé
+
+
+def get_all_categories():
+    # TODO: changer pour requêter la base de données
+    return [CATEGORIE_B]
+
+
+def get_or_create_categorie(nom):
+    # TODO: changer pour requêter la base de données et éventuellement ajouter une categorie
+    return CATEGORIE_B
+
+
+def get_billet(titre, categorie):
+    # TODO: changer pour requêter la base de données
+    return BILLET_B
+
+
+def create_billet(titre, contenu, nom_categorie, email_utilisateur):
+    # TODO: faire l'insersion en base
+    return BILLET_B  # remplacer par le billet créé
+
+
+def update_billet(titre, nom_categorie, nouveau_contenu):
+    # TODO: faire la modification en base
+    return BILLET_B  # remplacer par le billet modifié
