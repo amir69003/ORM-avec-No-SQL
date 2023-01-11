@@ -1,4 +1,5 @@
-from microblog.modeles import User, Categorie, Billet
+from microblog.modeles import db, User, Categorie, Billet
+from sqlalchemy import select
 
 # Contantes servant de bouche-trou en attendant l'implémentation des fonction de requêtes
 
@@ -17,6 +18,9 @@ BILLET_B.user = USER_B
 BILLET_B.categorie = CATEGORIE_B
 
 CATEGORIE_B.billets.append(BILLET_B)
+
+# Attention, on est dans flask-sqlalchemy, donc on utilisera db.session
+# et pas un objet session créé pour l'occasion
 
 
 def get_user_by_email(email):
