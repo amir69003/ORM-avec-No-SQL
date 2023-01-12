@@ -179,7 +179,7 @@ def render_create(view_context):
     return CREATE_TPL.format(email=view_context[USER_EMAIL])
 
 
-EDIT_TPL = """<form action="/" method="post">
+EDIT_TPL = """<form action="/edit" method="post">
     <h3>Modifier</h3>
     <textarea name="contenu">{contenu}</textarea>
     <input type="submit">

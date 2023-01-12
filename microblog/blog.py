@@ -84,6 +84,9 @@ def register_routes(app: Flask):
         check_user(view_context)
         if USER_EMAIL not in view_context:
             return "Connexion nécéssaire"
+        titre = request.form.get("titre", "").strip()
+        categorie = request.form.get("categorie", "").strip()
+        contenu = request.form.get("contenu", "").strip()
         billet = get_billet(titre, categorie)
         if billet is None:
             return "erreur: billet inexistant"
