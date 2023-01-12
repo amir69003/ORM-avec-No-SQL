@@ -140,12 +140,25 @@ BILLET_TPL = """<div class="main"><h2>{titre}</h2>
 </div>
 """
 
+EDIT_BTN_TPL = """<div><form action="/" method="get">
+    <input type="submit" value="Modifier ce billet">
+    <input type="hidden" name="action" value="edit">
+    <input type="hidden" name="titre" value="{titre}">
+    <input type="hidden" name="categorie" value="{categorie}">
+</form></div>"""
+
 
 def render_billet(view_context):
     billet = view_context[BILLET]
-    return BILLET_TPL.format(
+    user_email = view_context[USER_EMAIL]
+    rendered = BILLET_TPL.format(
         titre=billet.titre, pseudo=billet.user.pseudo, contenu=billet.contenu
     )
+    if user_email is not None and user_email == billet.user.email:
+        rendered = rendered + EDIT_BTN_TPL.format(
+            titre=billet.titre, categorie=billet.categorie.nom
+        )
+    return rendered
 
 
 CREATE_TPL = """<div class="create">
