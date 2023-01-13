@@ -4,7 +4,6 @@
 #
 #    pip-compile
 #
---index-url https://nexus.ecoquery.os.univ-lyon1.fr/repository/pypi-proxy/simple
 
 attrs==22.2.0
     # via pytest
