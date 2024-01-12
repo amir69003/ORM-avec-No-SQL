@@ -17,7 +17,7 @@ catégories et des billets.
 
 Dans ce TP, le schéma de la base est imposé. Même si les ORM sont en général
 capables de générer les tables, c'est un contexte de travail assez réaliste en
-pratique, les équipe de développement aimant garder une trace des schémas en
+pratique, les équipes de développement aimant garder une trace des schémas en
 version SQL et gérer les migrations de données lors des mises à jour des
 applications avec des outils comme [liquibase].
 
@@ -39,8 +39,7 @@ Il est composé des fichiers suivants (qui a priori n'ont pas besoin d'être mod
 - `database.py`: comporte le nécessaire pour mettre en place le framework
   [SQLAlchemy] via [Flask-SQLalchemy].
 - `blog.py`: contient le code métier (gestion des billets et des utilisateurs)
-  et les différentes routes (configuration des urls) associées.
-- `view.py`: contient le code qui va générer le contenu HTML.
+  et les différentes routes (configuration des urls) associées, ainsi que l'appel aux vues (situées dans `templates/`).
 
 Les fichiers suivants devront être complétés et/ou modifiés par vos soins :
 
