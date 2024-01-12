@@ -2,11 +2,10 @@ from pytest import fixture
 from flask import Flask
 import sqlalchemy
 from sqlalchemy import delete, func
-
 from microblog import create_app
+from os import environ, path
 from microblog.modeles import db, User, Categorie, Billet
 from microblog.requetes import *
-
 
 @fixture
 def app():

@@ -15,7 +15,7 @@ def mk_db_uri(host=None, user=None, password=None, dbname=None):
     if host is None:
         host = "bd-pedago.univ-lyon1.fr"
     if user is None:
-        user = environ.get("PG_USER", environ.get("USER", None))
+        user = environ.get("PGUSER", environ.get("USER", None))
     if password is None:
         password = environ.get("PGPASSWORD", None)
     if dbname is None and user is not None:

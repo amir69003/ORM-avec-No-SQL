@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <style>
+    body {margin: 0;}
+    .lien-bleu, .lien-bleu:visited {font-weight: bold; color:royalblue; padding: 0.5em;}
+    div.error{border-style: solid; border-width:2px; border-color:#f5c2c7; color: #842029;}
+    div.success{padding:0.5em 5em; border-style: solid; border-width:2px; border-color:#badbcc; color: #0f5132;}
+    .error {background-color: #f8d7da}
+    .success {background-color: #d1e7dd;}
+  </style>
+  <title>Microblog</title>
+</head>
+
+<body>
+  <header style="display:flex; align-items: center; background-color: lavender; margin-bottom: 1em;;">
+      <span style="flex:1; padding: 0.25em"><a href="/"><img src="{{ url_for('static', filename='logo.png') }}" width="75%"></a></span>
+
+      <nav style="flex: 9;">
+        <ul style="list-style-type: none; display: flex; justify-content: space-around;">
+          <li><a class="lien-bleu" href="/categories">Afficher les catégories</a></li>
+          <li><a class="lien-bleu" href="/utilisateurs">Afficher les utilisateurs</a></li>
+          <li><a class="lien-bleu" href="/billets">Afficher les billets</a></li>
+          <li><a class="lien-bleu" href="/creer_billet_formulaire">Créer un billet</a></li>
+        </ul>
+      </nav>
+
+      <aside style="flex:2;">
+        {% if logged_user is not none %}
+        <form action="/logout" method="post">
+          <p style="float:right; margin-right: 1em;"><strong>{{ logged_user }}</strong><br><span style="float:right;style="float:right;"><input type="submit" value="Logout"></span></p>
+        </form>
+      {% else %}
+      <form action="/login" method="post">
+        <p>
+            <input type="text" name="email" placeholder="adresse email">
+            <input type="submit" value="Se connecter"> <a class="lien-bleu" href="/creer_utilisateur_formulaire">Créer un compte</a>
+        </p>
+      </form>
+      {% endif %}
+      </aside>
+    </div>
+  </header>  
+
+  <div style="text-align: center;">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div style="margin: 0.5em 20%; padding: 1em; border-radius: 0.2em;" class="{{category}}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+  </div>
+
+  <main style="margin: 0.5em 4em;">
+    {% block main_content %}{% endblock %}
+  </main>
+
+</body>
+</html>

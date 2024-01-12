@@ -4,16 +4,16 @@ from sqlalchemy import select
 # Contantes servant de bouche-trou en attendant l'implémentation des fonction de requêtes
 
 USER_B = User()
-USER_B.email = "rien_u@rien.org"
-USER_B.pseudo = "rien_u"
+USER_B.email = "faux-email@rien.org"
+USER_B.pseudo = "faux-user"
 
 CATEGORIE_B = Categorie()
 CATEGORIE_B.billets = []
-CATEGORIE_B.nom = "rien_c"
+CATEGORIE_B.nom = "fausse-categorie"
 
 BILLET_B = Billet()
-BILLET_B.titre = "rien_b"
-BILLET_B.contenu = "rien_b_c"
+BILLET_B.titre = "faux-titre-billet"
+BILLET_B.contenu = "faux contenu"
 BILLET_B.user = USER_B
 BILLET_B.categorie = CATEGORIE_B
 
@@ -32,13 +32,23 @@ def create_user(email, pseudo):
     # TODO: faire l'insersion
     return USER_B  # remplacer par l'utilisateur créé
 
+def get_all_users():
+    # Retourne le pseudo et email de tous les utilisateurs
+    # TODO: changer pour requêter la base de données
+    return [USER_B]
 
 def get_all_categories():
+    # TODO: modifier la fonction pour retourner toutes les catégories
     # TODO: changer pour requêter la base de données
     return [CATEGORIE_B]
 
+def get_all_billets():
+    # TODO: modifier la fonction pour retourner tous les billets
+    return [BILLET_B]
 
 def get_or_create_categorie(nom):
+    # Attention, le nom n'est pas la clé primaire, donc on ne peut pas utiliser session.get
+    # On va donc passer par query et first pour récupérer
     # TODO: changer pour requêter la base de données et éventuellement ajouter une categorie
     return CATEGORIE_B
 

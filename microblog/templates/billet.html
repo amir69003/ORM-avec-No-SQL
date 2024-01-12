@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+{% if billet %}
+<h2>Billet - {{ billet.titre }}</h2>
+<p>
+    Catégorie <strong>{{ billet.categorie.nom }}</strong>, par <strong>{{ billet.user.pseudo }}</strong>
+    <br>
+    {% if est_modifiable %}
+    <form action="/modifier-billet" method="post">
+        <textarea rows="8" cols="50" name="contenu">{{ billet.contenu }}</textarea><br/><br>
+        <input type="hidden" name="titre" value="{{ billet.titre }}">
+        <input type="hidden" name="categorie" value="{{ billet.categorie.nom }}">
+        <input type="submit" value="Modifier">
+    </form>
+    {% else %}
+        <br/><em>{{ billet.contenu }}</em>
+    {% endif %}
+</p>
+{% else %}
+    <p>Le billet n'a pas été trouvé.</p>
+{% endif %}
+{% endblock %}

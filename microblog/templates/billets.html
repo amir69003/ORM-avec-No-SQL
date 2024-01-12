@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+<h2>Liste des billets</h2>
+{% if billets %}
+    <ul>
+        {% for billet in billets %}
+        <li><a href="/billet?titre={{ billet.titre|urlencode }}&categorie={{ billet.categorie.nom|urlencode }}">{{ billet.titre }}</a> (catégorie {{ billet.categorie.nom }}, par <em>{{ billet.user_email }}</em>)</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <span>Aucun billet dans la base.</span>
+{% endif %}
+{% endblock %}

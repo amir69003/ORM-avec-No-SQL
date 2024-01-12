@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+<h2>Création d'un nouvel utilisateur</h2>
+<form action="/creer-utilisateur" method="post">
+    <p>
+        <label>Email</label> <input type="text" name="champ_email"><br><br>
+        <label>Pseudo</label> <input type="text" name="champ_pseudo"><br><br>
+        <input type="submit">
+    </p>
+</form>
+{% endblock %}

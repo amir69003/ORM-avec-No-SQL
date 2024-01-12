@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+<h2>Liste des utilisateurs</h2>
+{% if utilisateurs %}
+  <ul>
+  {% for user in utilisateurs %}
+    <li>{{ user.pseudo }} ({{user.email}})</li>
+  {% endfor %}
+  </ul>
+{% else %}
+<span>Aucun utilisateur dans la base.</span>
+{% endif %}
+{% endblock %}

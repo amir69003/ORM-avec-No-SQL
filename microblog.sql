@@ -16,3 +16,10 @@ CREATE TABLE BILLET (
     CONTENU TEXT,
     PRIMARY KEY (ID_CAT, TITRE)
 );
+
+INSERT INTO users(email, pseudo) VALUES('alice@exemple.org', 'Alice');
+INSERT INTO users(email, pseudo) VALUES('bob@exemple.org', 'Bob');
+INSERT INTO users(email, pseudo) VALUES('caroline@exemple.org', 'Caro');
+INSERT INTO categorie(nom) VALUES('Films');
+INSERT INTO categorie(nom) VALUES('Séries');
+INSERT INTO categorie(nom) VALUES('Divers');
