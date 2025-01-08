@@ -21,7 +21,7 @@ pratique, les équipes de développement aimant garder une trace des schémas en
 version SQL et gérer les migrations de données lors des mises à jour des
 applications avec des outils comme [liquibase].
 
-On travaillera sur la base de données PostgreSQL déjà utilisée pour le TP SQL/JSON.
+On travaillera sur la base de données PostgreSQL déjà utilisée pour le TP SQL/JSON (cf [doc pour l'accès](https://forge.univ-lyon1.fr/bd-pedago/bd-pedago)).
 
 On créera le schéma dans la base de données à l'aide du script
 [microblog.sql](microblog.sql).
